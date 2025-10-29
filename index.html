@@ -33,6 +33,7 @@
 <body>
 <div class="scene">
   <div class="wrap">
+    <!-- Student Info Form -->
     <div class="card">
       <h1>📘 A Flash of Light – Reading Comprehension Quiz</h1>
       <p style="color:var(--muted)">Fill your details to begin. 18 questions total.</p>
@@ -49,6 +50,7 @@
       </form>
     </div>
 
+    <!-- Quiz Section -->
     <div id="quiz-container" class="card" style="margin-top:20px">
       <h2>📖 A Flash of Light – Reading Comprehension Part 1</h2>
       <div id="quiz"></div>
@@ -59,6 +61,7 @@
       </div>
     </div>
 
+    <!-- Results Section -->
     <div id="results-container" class="card" style="margin-top:20px">
       <h2>🎉 Quiz Complete!</h2>
       <p id="student-info"></p>
@@ -74,7 +77,78 @@
 
 <script>
 const quizData = [
-  // (Your same 18 questions here — unchanged)
+  { question:"1. “It was a cold day, and Timothy Hauy walked briskly down the cobbled street.” What does this opening line suggest about Timothy’s purpose?",
+    options:["a) He was hurrying to escape the cold.","b) He was out for a slow evening walk.","c) He was searching for someone.","d) He was lost and frightened."],
+    correct:0,
+    explain:"It shows that Timothy was moving quickly to escape the cold." },
+  { question:"2. “It was getting dark, and he was in a neighbourhood he was not very familiar with.” What feeling does this line create?",
+    options:["a) Peace and comfort","b) Mystery and uncertainty","c) Joy and excitement","d) Anger and fear"],
+    correct:1,
+    explain:"The unfamiliar dark setting creates a sense of mystery and uncertainty." },
+  { question:"3. “He was on his way home and was thinking about the warm room and the glowing fire.” What does this reveal about Timothy?",
+    options:["a) He was tired and longed for comfort.","b) He disliked his home.","c) He was afraid of the dark.","d) He was planning to visit a friend."],
+    correct:0,
+    explain:"He felt tired and was longing for the warmth and comfort of home." },
+  { question:"4. “A carriage pulled by horses rattled past as Timothy reached the corner of the street.” What detail does this add?",
+    options:["a) It shows the setting is in modern times.","b) It shows the story takes place long ago.","c) It describes how Timothy travels.","d) It shows Timothy owned a carriage."],
+    correct:1,
+    explain:"Horse-drawn carriages indicate the story is set long ago." },
+  { question:"5. “To avoid being trampled by the horses, he stepped back onto the pavement.” What does this tell us about the street?",
+    options:["a) It was quiet and empty.","b) It was crowded and unsafe.","c) It was well-organized.","d) It had no people or traffic."],
+    correct:1,
+    explain:"It suggests the street was busy and somewhat unsafe." },
+  { question:"6. “He turned and saw, in the shadows of a wide doorway, a man standing with his hat in his hand.” What does “hat in his hand” suggest?",
+    options:["a) The man was proud and confident.","b) The man was polite and respectful.","c) The man was poor and asking for help.","d) The man was about to attack."],
+    correct:2,
+    explain:"The gesture implies humility and need — he was likely begging." },
+  { question:"7. “Please, sir, spare some money for a poor blind beggar.” What tone does this line have?",
+    options:["a) Demanding","b) Begging and humble","c) Angry and rude","d) Cold and emotionless"],
+    correct:1,
+    explain:"The tone is humble and pleading." },
+  { question:"8. “Timothy was a kind, soft-hearted man and had thought a lot about the problems of blind people.” What does this reveal about him?",
+    options:["a) He was selfish.","b) He was thoughtful and compassionate.","c) He avoided poor people.","d) He disliked helping others."],
+    correct:1,
+    explain:"It reveals his empathy and compassion for others." },
+  { question:"9. “The blind beggar mumbled his thanks, and Timothy walked away.” What can we infer about Timothy’s action?",
+    options:["a) He gave a large amount.","b) He felt satisfied after helping.","c) He was annoyed.","d) He regretted his action."],
+    correct:1,
+    explain:"He felt quietly content after an act of kindness." },
+  { question:"10. “Sir, sir! Please, just a moment.” Why does the beggar call out to Timothy?",
+    options:["a) To return the coin","b) To thank him again","c) To ask for more money","d) To ask for directions"],
+    correct:0,
+    explain:"He wanted to return the coin, showing honesty." },
+  { question:"11. “Surely, sir, you have made a mistake; you have given me a franc instead of a sou.” What does this reveal about the beggar?",
+    options:["a) He could see faintly.","b) He was greedy.","c) He was honest.","d) He was confused."],
+    correct:2,
+    explain:"He was honest and sincere, not taking advantage of the mistake." },
+  { question:"12. “Timothy was astonished… by the fact that he could tell so quickly the difference between a franc and a sou.” What idea begins forming in Timothy’s mind?",
+    options:["a) That blind people are dishonest.","b) That blind people can learn through touch.","c) That coins are easy to recognize.","d) That money should be changed."],
+    correct:1,
+    explain:"He realizes that blind people can distinguish by touch — a powerful insight." },
+  { question:"13. “This was like a flash of light in Timothy’s head.” What does this phrase mean?",
+    options:["a) He saw a lightning bolt.","b) He had a sudden brilliant realization.","c) He became frightened.","d) He remembered something."],
+    correct:1,
+    explain:"It’s a metaphor for a sudden idea or inspiration." },
+  { question:"14. “If the blind can distinguish at the least touch a piece of money, why should they not distinguish a mark, a letter, or a figure?” What conclusion does Timothy reach?",
+    options:["a) Blind people can read by touch.","b) Blind people cannot learn easily.","c) Only sighted people can study.","d) Touch is not helpful for reading."],
+    correct:0,
+    explain:"He concludes that the blind can read by feeling raised marks." },
+  { question:"15. “With this idea, Timothy took home a blind boy… and taught him to read from raised signs.” What action does this show?",
+    options:["a) Timothy’s theory turned into real effort.","b) He abandoned his idea.","c) The blind boy invented Braille.","d) Timothy was punished."],
+    correct:0,
+    explain:"He put his idea into practice — teaching a blind child to read by touch." },
+  { question:"16. “With the help of money donated by the public, Timothy Hauy was able to start a school for the blind.” What does this show about the community?",
+    options:["a) They ignored the blind.","b) They supported Timothy’s mission.","c) They forced him to open it.","d) They disliked his idea."],
+    correct:1,
+    explain:"The community supported his vision of education for the blind." },
+  { question:"17. “Some years later, a blind man called Louis Braille perfected a system of writing especially for the blind.” What connection does this line make?",
+    options:["a) Braille built upon Timothy’s discovery.","b) Braille worked against Timothy’s ideas.","c) Braille never heard of him.","d) Braille was his teacher."],
+    correct:0,
+    explain:"Braille expanded and perfected Timothy’s foundational idea." },
+  { question:"18. Overall, what is the central idea of the story “A Flash of Light”?",
+    options:["a) A poor man becomes rich by chance.","b) A simple act of kindness leads to a great discovery.","c) Money can solve all problems.","d) The blind cannot learn like others."],
+    correct:1,
+    explain:"The story shows how compassion led to a revolutionary discovery for the blind." }
 ];
 
 let answers = new Array(quizData.length).fill(null);
@@ -150,7 +224,7 @@ function submitQuiz(){
   document.getElementById('answers-review').innerHTML=review;
 
   lastScore = score;
-  // Auto-download after a short delay
+  // Auto-download after short delay
   setTimeout(()=>downloadPDF(student.name,score),800);
 }
 
