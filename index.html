@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>📘 A Flash of Light – Reading Comprehension Quiz</title>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  :root{
+    --bg1:#eaf6ff;
+    --bg2:#f3fbff;
+    --ink:#07314a;
+    --muted:#54707f;
+    --accent:#5fb3ff;
+    --btn-grad:linear-gradient(90deg,#9fd6ff,#7fc7ff);
+    --glass:rgba(255,255,255,0.85);
+    --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:linear-gradient(180deg,var(--bg1),var(--bg2));font-family:var(--font-sans);color:var(--ink)}
+  .scene{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+  .wrap{width:96%;max-width:980px;margin:0 auto}
+  .card{background:var(--glass);backdrop-filter:blur(6px);border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.6);box-shadow:0 18px 40px rgba(6,30,44,0.06)}
+  h1,h2{margin:0}
+  .btn{background:var(--btn-grad);border-radius:10px;padding:10px 16px;border:none;font-weight:800;color:#05324a;cursor:pointer}
+  .btn.secondary{background:#fff;border:1px solid rgba(7,49,74,0.04)}
+  .opt{padding:10px 14px;border-radius:999px;background:#fff;border:1px solid rgba(7,49,74,0.04);cursor:pointer;font-weight:800;min-width:120px;text-align:center}
+  .opt.selected{background:linear-gradient(90deg,#dff4ff,#bfeeff)}
+  #quiz-container,#results-container{display:none}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="wrap">
+    <div class="card">
+      <h1>📘 A Flash of Light – Reading Comprehension Quiz</h1>
+      <p style="color:var(--muted)">Fill your details to begin. 18 questions total.</p>
+      <form id="student-info-form">
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <input id="name" type="text" placeholder="Full Name" required>
+          <input id="roll" type="text" placeholder="Roll No." required>
+          <input id="class" type="text" placeholder="Class" required>
+          <input id="section" type="text" placeholder="Section" required>
+        </div>
+        <div style="margin-top:12px;text-align:right">
+          <button type="submit" class="btn">Start Quiz ✨</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="quiz-container" class="card" style="margin-top:20px">
+      <h2>📖 A Flash of Light – Reading Comprehension Part 1</h2>
+      <div id="quiz"></div>
+      <div style="margin-top:10px;text-align:right">
+        <button class="btn secondary" id="prev-btn" onclick="prevQuestion()" disabled>← Previous</button>
+        <button class="btn secondary" id="next-btn" onclick="nextQuestion()">Next →</button>
+        <button class="btn" id="submit-btn" onclick="submitQuiz()">Submit Answers ✨</button>
+      </div>
+    </div>
+
+    <div id="results-container" class="card" style="margin-top:20px">
+      <h2>🎉 Quiz Complete!</h2>
+      <p id="student-info"></p>
+      <div id="score-text" style="font-weight:900;font-size:18px"></div>
+      <div id="answers-review" style="margin-top:10px"></div>
+      <div style="margin-top:10px">
+        <button class="btn" onclick="restartQuiz()">Try Again ↺</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const quizData = [
+  { question:"1. “It was a cold day, and Timothy Hauy walked briskly down the cobbled street.” What does this opening line suggest about Timothy’s purpose?",
+    options:["a) He was hurrying to escape the cold.","b) He was out for a slow evening walk.","c) He was searching for someone.","d) He was lost and frightened."],
+    correct:0,
+    explain:"It shows that Timothy was moving quickly to escape the cold." },
+  { question:"2. “It was getting dark, and he was in a neighbourhood he was not very familiar with.” What feeling does this line create?",
+    options:["a) Peace and comfort","b) Mystery and uncertainty","c) Joy and excitement","d) Anger and fear"],
+    correct:1,
+    explain:"The unfamiliar dark setting creates a sense of mystery and uncertainty." },
+  { question:"3. “He was on his way home and was thinking about the warm room and the glowing fire.” What does this reveal about Timothy?",
+    options:["a) He was tired and longed for comfort.","b) He disliked his home.","c) He was afraid of the dark.","d) He was planning to visit a friend."],
+    correct:0,
+    explain:"He felt tired and was longing for the warmth and comfort of home." },
+  { question:"4. “A carriage pulled by horses rattled past as Timothy reached the corner of the street.” What detail does this add?",
+    options:["a) It shows the setting is in modern times.","b) It shows the story takes place long ago.","c) It describes how Timothy travels.","d) It shows Timothy owned a carriage."],
+    correct:1,
+    explain:"Horse-drawn carriages indicate the story is set long ago." },
+  { question:"5. “To avoid being trampled by the horses, he stepped back onto the pavement.” What does this tell us about the street?",
+    options:["a) It was quiet and empty.","b) It was crowded and unsafe.","c) It was well-organized.","d) It had no people or traffic."],
+    correct:1,
+    explain:"It suggests the street was busy and somewhat unsafe." },
+  { question:"6. “He turned and saw, in the shadows of a wide doorway, a man standing with his hat in his hand.” What does “hat in his hand” suggest?",
+    options:["a) The man was proud and confident.","b) The man was polite and respectful.","c) The man was poor and asking for help.","d) The man was about to attack."],
+    correct:2,
+    explain:"The gesture implies humility and need — he was likely begging." },
+  { question:"7. “Please, sir, spare some money for a poor blind beggar.” What tone does this line have?",
+    options:["a) Demanding","b) Begging and humble","c) Angry and rude","d) Cold and emotionless"],
+    correct:1,
+    explain:"The tone is humble and pleading." },
+  { question:"8. “Timothy was a kind, soft-hearted man and had thought a lot about the problems of blind people.” What does this reveal about him?",
+    options:["a) He was selfish.","b) He was thoughtful and compassionate.","c) He avoided poor people.","d) He disliked helping others."],
+    correct:1,
+    explain:"It reveals his empathy and compassion for others." },
+  { question:"9. “The blind beggar mumbled his thanks, and Timothy walked away.” What can we infer about Timothy’s action?",
+    options:["a) He gave a large amount.","b) He felt satisfied after helping.","c) He was annoyed.","d) He regretted his action."],
+    correct:1,
+    explain:"He felt quietly content after an act of kindness." },
+  { question:"10. “Sir, sir! Please, just a moment.” Why does the beggar call out to Timothy?",
+    options:["a) To return the coin","b) To thank him again","c) To ask for more money","d) To ask for directions"],
+    correct:0,
+    explain:"He wanted to return the coin, showing honesty." },
+  { question:"11. “Surely, sir, you have made a mistake; you have given me a franc instead of a sou.” What does this reveal about the beggar?",
+    options:["a) He could see faintly.","b) He was greedy.","c) He was honest.","d) He was confused."],
+    correct:2,
+    explain:"He was honest and sincere, not taking advantage of the mistake." },
+  { question:"12. “Timothy was astonished… by the fact that he could tell so quickly the difference between a franc and a sou.” What idea begins forming in Timothy’s mind?",
+    options:["a) That blind people are dishonest.","b) That blind people can learn through touch.","c) That coins are easy to recognize.","d) That money should be changed."],
+    correct:1,
+    explain:"He realizes that blind people can distinguish by touch — a powerful insight." },
+  { question:"13. “This was like a flash of light in Timothy’s head.” What does this phrase mean?",
+    options:["a) He saw a lightning bolt.","b) He had a sudden brilliant realization.","c) He became frightened.","d) He remembered something."],
+    correct:1,
+    explain:"It’s a metaphor for a sudden idea or inspiration." },
+  { question:"14. “If the blind can distinguish at the least touch a piece of money, why should they not distinguish a mark, a letter, or a figure?” What conclusion does Timothy reach?",
+    options:["a) Blind people can read by touch.","b) Blind people cannot learn easily.","c) Only sighted people can study.","d) Touch is not helpful for reading."],
+    correct:0,
+    explain:"He concludes that the blind can read by feeling raised marks." },
+  { question:"15. “With this idea, Timothy took home a blind boy… and taught him to read from raised signs.” What action does this show?",
+    options:["a) Timothy’s theory turned into real effort.","b) He abandoned his idea.","c) The blind boy invented Braille.","d) Timothy was punished."],
+    correct:0,
+    explain:"He put his idea into practice — teaching a blind child to read by touch." },
+  { question:"16. “With the help of money donated by the public, Timothy Hauy was able to start a school for the blind.” What does this show about the community?",
+    options:["a) They ignored the blind.","b) They supported Timothy’s mission.","c) They forced him to open it.","d) They disliked his idea."],
+    correct:1,
+    explain:"The community supported his vision of education for the blind." },
+  { question:"17. “Some years later, a blind man called Louis Braille perfected a system of writing especially for the blind.” What connection does this line make?",
+    options:["a) Braille built upon Timothy’s discovery.","b) Braille worked against Timothy’s ideas.","c) Braille never heard of him.","d) Braille was his teacher."],
+    correct:0,
+    explain:"Braille expanded and perfected Timothy’s foundational idea." },
+  { question:"18. Overall, what is the central idea of the story “A Flash of Light”?",
+    options:["a) A poor man becomes rich by chance.","b) A simple act of kindness leads to a great discovery.","c) Money can solve all problems.","d) The blind cannot learn like others."],
+    correct:1,
+    explain:"The story shows how compassion led to a revolutionary discovery for the blind." }
+];
+
+let answers = new Array(quizData.length).fill(null);
+let currentIndex = 0;
+let student = {};
+
+document.getElementById('student-info-form').addEventListener('submit', e=>{
+  e.preventDefault();
+  student.name=document.getElementById('name').value.trim();
+  student.roll=document.getElementById('roll').value.trim();
+  student.class=document.getElementById('class').value.trim();
+  student.section=document.getElementById('section').value.trim();
+  document.getElementById('student-info-form').parentElement.style.display='none';
+  document.getElementById('quiz-container').style.display='block';
+  renderQuiz();
+});
+
+function renderQuiz(){
+  const quizDiv=document.getElementById('quiz');
+  quizDiv.innerHTML='';
+  quizData.forEach((q,i)=>{
+    const div=document.createElement('div');
+    div.className='q-card'; div.dataset.index=i; div.style.display='none';
+    div.innerHTML=`<p><strong>${q.question}</strong></p>`;
+    const opts=document.createElement('div');
+    opts.style.display='flex'; opts.style.flexWrap='wrap'; opts.style.gap='8px';
+    q.options.forEach((opt,idx)=>{
+      const o=document.createElement('div');
+      o.className='opt'; o.innerHTML=opt; o.dataset.opt=idx;
+      o.onclick=()=>selectOption(i,idx,o);
+      opts.appendChild(o);
+    });
+    div.appendChild(opts); quizDiv.appendChild(div);
+  });
+  showQuestion(0);
+}
+
+function selectOption(qIndex,optIndex,elem){
+  answers[qIndex]=optIndex;
+  const qCard=document.querySelector(`.q-card[data-index="${qIndex}"]`);
+  qCard.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  elem.classList.add('selected');
+}
+
+function showQuestion(i){
+  document.querySelectorAll('.q-card').forEach((c,idx)=>c.style.display=(idx===i)?'block':'none');
+  currentIndex=i;
+  document.getElementById('prev-btn').disabled=(i===0);
+  document.getElementById('next-btn').disabled=(i===quizData.length-1);
+}
+
+function prevQuestion(){ if(currentIndex>0) showQuestion(currentIndex-1); }
+function nextQuestion(){ if(currentIndex<quizData.length-1) showQuestion(currentIndex+1); }
+
+function submitQuiz(){
+  let score=0;
+  let review='<ol>';
+  quizData.forEach((q,i)=>{
+    const user=answers[i];
+    const correct=q.correct;
+    const correctText=q.options[correct];
+    const userText=user===null?'<em>Not answered</em>':q.options[user];
+    const isCorrect=user===correct;
+    if(isCorrect) score++;
+    review+=`<li><strong>${q.question}</strong><br>Your answer: ${userText} — ${isCorrect?'<span style="color:green">Correct</span>':'<span style="color:red">Wrong</span>'}<br><em>Correct:</em> ${correctText}<br><small>${q.explain}</small></li><br>`;
+  });
+  review+='</ol>';
+  document.getElementById('quiz-container').style.display='none';
+  document.getElementById('results-container').style.display='block';
+  document.getElementById('student-info').textContent=`${student.name} — Roll ${student.roll} — Class ${student.class} — Section ${student.section}`;
+  document.getElementById('score-text').textContent=`Final Score: ${score} / ${quizData.length}`;
+  document.getElementById('answers-review').innerHTML=review;
+
+  setTimeout(()=>downloadPDF(student.name,score),800);
+}
+
+function downloadPDF(name,score){
+  const resultElement=document.getElementById('results-container').cloneNode(true);
+  resultElement.style.background="#fff";
+  resultElement.style.color="#000";
+  const opt={
+    margin:0.5,
+    filename:`${name.replace(/\s+/g,'_')}_A_Flash_of_Light_Score.pdf`,
+    image:{type:'jpeg',quality:0.98},
+    html2canvas:{scale:2},
+    jsPDF:{unit:'in',format:'a4',orientation:'portrait'}
+  };
+  html2pdf().from(resultElement).set(opt).save();
+}
+
+function restartQuiz(){
+  answers.fill(null);
+  currentIndex=0;
+  document.getElementById('results-container').style.display='none';
+  document.getElementById('student-info-form').parentElement.style.display='block';
+}
+</script>
+</body>
+</html>
